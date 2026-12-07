@@ -1,7 +1,24 @@
-# Enterprise Homelab, SOC, Threat Detection & Penetration Testing Environment
+Lauryn's Homelab | Project status: **BETA** 
+
+# Security Operations Center, Threat Detection & Penetration Testing Environment
 
 ## Architecture Overview
 This repository documents the design, deployment, and hardening of a self-hosted private cloud, Security Operations Center (SOC), and threat-hunting lab. Built on bare-metal virtualization with strict 802.1Q VLAN segmentation, the environment isolates hypervisor management planes, authenticated web applications, security monitoring pipelines, and internet-facing deception infrastructure.
+
+## Hardware Specifications
+
+- GL.iNet Flint 2 `MT-6000` Router:
+    - 2.5G Ports: `2`
+    - WiFi 6: `1,148 Mbps @ 2.4 GHz` and `4,804 Mbps @ 5 GHz`
+
+- TP-Link `TL-SG108` Switch:
+    - Ports: `8`
+    - Speed: `1000Mbps`
+
+- 2 × HP EliteDesk 800 G3:
+    - CPU: `Intel Core i5-6500T @ 2.50GHz`
+    - RAM: `32GB`
+    - SSD: `500GB`
 
 ### Core Infrastructure & Security Stack
 * **Virtualization & Private Cloud (Proxmox VE):** Bare-metal Type-1 hypervisor hosting isolated Virtual Machines (VMs) and Linux Containers (LXCs) with VLAN-aware virtual bridges and resource isolation.
