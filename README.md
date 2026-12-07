@@ -21,19 +21,19 @@ This repository documents the design, deployment, and hardening of a self-hosted
 ```mermaid
 flowchart TD
     WAN((Internet / WAN)) <-->|Encrypted WireGuard Mesh| TS[Tailscale Remote Access]
-    WAN <--> FW[OpenWrt / Flint 2 Firewall & Router]
+    WAN <--> FW[OpenWrt Edge Firewall & Router]
 
-    FW <-->|802.1Q VLAN Trunk| SW[TP-Link Managed Switch]
+    FW <-->|802.1Q VLAN Trunk| SW[Managed Layer-2 Switch]
 
-    subgraph VLAN1 ["Management Plane (VLAN 1 - 10.10.10.0/24)"]
-        PVE[Proxmox VE Hypervisor<br/>10.10.10.10]
+    subgraph MGMT ["Management & Security Plane (Isolated VLAN)"]
+        PVE[Proxmox VE Hypervisor]
         PBS[Proxmox Backup Server<br/>Incremental & Deduplicated Backups]
-        WAZUH[Wazuh SIEM Manager VM<br/>10.10.10.81]
+        WAZUH[Wazuh SIEM Manager<br/>Log Ingestion & FIM]
         GRAF[Grafana Monitoring Stack<br/>Metrics & Observability]
     end
 
-    subgraph VLAN20 ["Application & Identity Plane (VLAN 20 - 10.10.20.0/24)"]
-        LXC[Docker LXC Host<br/>10.10.20.50]
+    subgraph APPS ["Application & Identity Plane (Isolated VLAN)"]
+        LXC[Docker Container Host]
         NGINX[Nginx Reverse Proxy<br/>TLS Termination]
         AUTH[Authelia<br/>SSO & MFA Provider]
         AGH[AdGuard Home<br/>Network DNS Sinkhole]
@@ -47,21 +47,22 @@ flowchart TD
         LXC --- AGH
     end
 
-    subgraph DMZ ["Isolated Deception & AppSec Lab (DMZ VLAN)"]
-        TPOT[T-Pot Honeypot VM<br/>Threat Capture & Telemetry]
-        JUICE[OWASP Juice Shop<br/>Web AppSec Sandbox]
+    subgraph DMZ ["Deception & AppSec Sandbox (Isolated DMZ VLAN)"]
+        TPOT[T-Pot Honeypot<br/>Threat Capture & Telemetry]
+        JUICE[OWASP Juice Shop<br/>Web AppSec Testing]
     end
 
-    SW --- VLAN1
-    SW --- VLAN20
+    SW --- MGMT
+    SW --- APPS
     SW --- DMZ
 
-    PVE -.->|Wazuh Agent Logs| WAZUH
-    LXC -.->|Wazuh Agent Logs| WAZUH
+    PVE -.->|Endpoint Telemetry| WAZUH
+    LXC -.->|Endpoint Telemetry| WAZUH
     PVE <-->|Scheduled Backups| PBS
-    GRAF -.->|Scrapes Metrics| PVE
-    GRAF -.->|Scrapes Metrics| LXC
-    HP -.->|API Telemetry<br/>Firewall Permitted| PVE
+    GRAF -.->|Metrics Collection| PVE
+    GRAF -.->|Metrics Collection| LXC
+    HP -.->|Scoped API Telemetry| PVE
+
 ```
 
 ---
