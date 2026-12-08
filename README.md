@@ -20,6 +20,21 @@ This repository documents the design, deployment, and hardening of a self-hosted
     - RAM: `32GB`
     - SSD: `500GB`
 
+ ### Software stack
+
+<table>
+    <tr>
+        <th>Logo</th>
+        <th>Name</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td><img width="32" src="https://media.printables.com/media/prints/543748/images/4374616_04ed4585-3662-4652-a84d-04621cb9f709/thumbs/inside/1280x960/png/proxmox.webp"></td>
+        <td><a href="https://www.proxmox.com/en/">Proxmox</a></td>
+        <td>Hypervisor Virtualization Environment</td>
+    </tr>
+</table>
+
 ### Core Infrastructure & Security Stack
 * **Virtualization & Private Cloud (Proxmox VE):** Bare-metal Type-1 hypervisor hosting isolated Virtual Machines (VMs) and Linux Containers (LXCs) with VLAN-aware virtual bridges and resource isolation.
 * **Network Segmentation & Firewalling (OpenWrt / GL.iNet Flint 2 & Managed Switching):** Enforces zero-trust inter-VLAN routing across dedicated subnets (`Management`, `Core Applications`, `DMZ / Deception`) over an 802.1Q trunk link, blocking lateral movement with default-deny firewall rules.
