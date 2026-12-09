@@ -2,6 +2,8 @@ Lauryn's Homelab | Project status: **BETA**
 
 # Security Operations Center, Threat Detection & Penetration Testing Environment
 
+![Test](https://raw.githubusercontent.com/Iauryn/Homelab/refs/heads/main/Homepage.png)
+
 ## Architecture Overview
 This repository documents the design, deployment, and hardening of a self-hosted private cloud, Security Operations Center (SOC), and threat-hunting lab. Built on bare-metal virtualization with strict 802.1Q VLAN segmentation, the environment isolates hypervisor management planes, authenticated web applications, security monitoring pipelines, and internet-facing deception infrastructure.
 
