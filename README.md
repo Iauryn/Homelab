@@ -29,9 +29,69 @@ This repository documents the design, deployment, and hardening of a self-hosted
         <th>Description</th>
     </tr>
     <tr>
-        <td><img width="32" src="https://media.printables.com/media/prints/543748/images/4374616_04ed4585-3662-4652-a84d-04621cb9f709/thumbs/inside/1280x960/png/proxmox.webp"></td>
+        <td><img width="32" src="https://cdn.jsdelivr.net/gh/selfhst/icons/webp/proxmox.webp"></td>
         <td><a href="https://www.proxmox.com/en/">Proxmox</a></td>
         <td>Hypervisor Virtualization Environment</td>
+    </tr>
+     <tr>
+        <td><img width="32" src="https://cdn.jsdelivr.net/gh/selfhst/icons/webp/proxmox.webp"></td>
+        <td><a href="https://proxmox.com/en/products/proxmox-backup-server/overview">Proxmox Backup Server</a></td>
+        <td>Disaster Recovery Redundancy</td>
+    </tr>
+     <tr>
+        <td><img width="32" src="https://cdn-icons-png.flaticon.com/512/919/919853.png"></td>
+        <td><a href="https://www.docker.com/">Docker</a></td>
+        <td>Containerization</td>
+    </tr>
+     <tr>
+        <td><img width="32" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/dockge.svg"></td>
+        <td><a href="https://dockge.kuma.pet/">Dockge</a></td>
+        <td>Docker Compose Manager</td>
+    </tr>
+         <tr>
+        <td><img width="32" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/adguard-home.png"></td>
+        <td><a href="https://adguard.com/en/adguard-home/overview.html">AdGuard Home</a></td>
+        <td>Network DNS AdBlocker</td>
+    </tr>
+         <tr>
+        <td><img width="32" src="https://tailscale.com/favicon.png"></td>
+        <td><a href="https://tailscale.com/">Tailscale</a></td>
+        <td>Wireguard Mesh VPN</td>
+    </tr>
+         <tr>
+        <td><img width="32" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/nginx-proxy-manager.png"></td>
+        <td><a href="(site link)">Nginx Proxy Manager</a></td>
+        <td>Nginx Reverse Proxies & SSL Certifications </td>
+    </tr>
+         <tr>
+        <td><img width="32" src="https://www.authelia.com/images/branding/logo-cropped.png"></td>
+        <td><a href="https://www.authelia.com/">Authelia</a></td>
+        <td>Single Sign On MFA Web Portal</td>
+    </tr>
+         <tr>
+        <td><img width="32" src="https://wazuh.com/uploads/2022/05/WAZUH.png"></td>
+        <td><a href="wazuh.com">Wazuh</a></td>
+        <td>Security Monitoring & Endpoint Detection </td>
+    </tr>
+         <tr>
+        <td><img width="32" src="https://cdn.iconscout.com/icon/free/png-256/free-grafana-logo-icon-svg-download-png-2944910.png?f=webp"></td>
+        <td><a href="grafana.com">Grafana</a></td>
+        <td>Full Stack Obersvability</td>
+    </tr>
+         <tr>
+        <td><img width="32" src="https://avatars.githubusercontent.com/u/3380462"></td>
+        <td><a href="prometheus.io">Prometheus</a></td>
+        <td>System Monitoring & Time Series Database</td>
+    </tr>
+         <tr>
+        <td><img width="32" src="https://juice-shop.herokuapp.com/assets/public/images/JuiceShop_Logo.png"></td>
+        <td><a href="https://owasp.org/projects/juice-shop">OWASP Juiceshop</a></td>
+        <td>Vulnerable Web Application</td>
+    </tr>
+         <tr>
+        <td><img width="32" src="https://khaosshield.wordpress.com/wp-content/uploads/2020/07/tpotlogo-1.png"></td>
+        <td><a href="(site link)">T-Pot Honeypot</a></td>
+        <td>Threat Capture & Monitoring</td>
     </tr>
 </table>
 
