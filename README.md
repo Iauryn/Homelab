@@ -2,8 +2,6 @@ Lauryn's Homelab | Project status: **BETA**
 
 # Security Operations Center, Threat Detection & Penetration Testing Environment
 
-![Test](https://raw.githubusercontent.com/Iauryn/Homelab/refs/heads/main/Homepage.png)
-
 ## Architecture Overview
 This repository documents the design, deployment, and hardening of a self-hosted private cloud, Security Operations Center (SOC), and threat-hunting lab. Built on bare-metal virtualization with strict 802.1Q VLAN segmentation, the environment isolates hypervisor management planes, authenticated web applications, security monitoring pipelines, and internet-facing deception infrastructure.
 
@@ -97,7 +95,7 @@ This repository documents the design, deployment, and hardening of a self-hosted
     </tr>
 </table>
 
-### Core Infrastructure & Security Stack
+### Core Infrastructure
 * **Virtualization & Private Cloud (Proxmox VE):** Bare-metal Type-1 hypervisor hosting isolated Virtual Machines (VMs) and Linux Containers (LXCs) with VLAN-aware virtual bridges and resource isolation.
 * **Network Segmentation & Firewalling (OpenWrt / GL.iNet Flint 2 & Managed Switching):** Enforces zero-trust inter-VLAN routing across dedicated subnets (`Management`, `Core Applications`, `DMZ / Deception`) over an 802.1Q trunk link, blocking lateral movement with default-deny firewall rules.
 * **Reverse Proxy & Identity/Access Management (Nginx & Authelia):** Centralizes HTTPS ingress and TLS termination via Nginx reverse proxies, enforcing Single Sign-On (SSO) and Multi-Factor Authentication (MFA) via Authelia before granting access to internal web portals.
@@ -107,6 +105,11 @@ This repository documents the design, deployment, and hardening of a self-hosted
 * **Observability & Metrics (Grafana Stack):** Time-series metrics collection and visualization dashboards tracking host performance, container resource utilization, and network throughput.
 * **DNS Security & Container Operations (AdGuard Home, Docker, Dockge & Homepage):** Network-wide DNS sinkhole filtering malicious domains, paired with Docker Compose orchestration and an API-driven operational dashboard.
 * **Disaster Recovery & Zero-Trust Access (Proxmox Backup Server & Tailscale):** Automated incremental, deduplicated backups via PBS and encrypted WireGuard mesh VPN access via Tailscale without exposing internal management ports.
+
+---
+
+![Dashboard](https://raw.githubusercontent.com/Iauryn/Homelab/refs/heads/main/Homepage.png)
+![SIEM](https://github.com/Iauryn/SIEM-XDR/blob/main/Wazuh-Dashboard.png)
 
 ---
 
